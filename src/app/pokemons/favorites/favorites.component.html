@@ -1,0 +1,29 @@
+<div class="row">
+  <div class="col s12 m8 offset-m2">
+    <h2 class="header center">Pokémons Favoris ★</h2>
+
+    @if (favorites.length === 0) {
+      <p class="center grey-text">Aucun Pokémon favori pour le moment.</p>
+    }
+
+    <div class="collection">
+      @for (pokemon of favorites; track pokemon.id) {
+        <a (click)="goToDetail(pokemon)" class="collection-item avatar" style="cursor: pointer;">
+          <img [src]="pokemon.picture" class="circle" style="width: 50px; height: 50px; object-fit: cover;">
+          <span class="title"><strong>{{ pokemon.name }}</strong></span>
+          <p>
+            <span class="{{ pokemon.rarete | pokemonRarete }}">{{ pokemon.rarete }}</span>
+            &nbsp;|&nbsp;
+            @for (type of pokemon.types; track $index) {
+              <span class="{{ type | pokemonTypeColor }}">{{ type }}</span>
+            }
+          </p>
+        </a>
+      }
+    </div>
+
+    <div class="center section">
+      <a (click)="goBack()" class="btn waves-effect waves-light">Retour</a>
+    </div>
+  </div>
+</div>

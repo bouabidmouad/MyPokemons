@@ -1,0 +1,73 @@
+<h1 class="center">Liste de pokémons</h1>
+
+<div class="center section">
+  <a routerLink="/pokemon/add" class="btn waves-effect waves-light">Ajouter un Pokémon</a>
+  <a routerLink="/pokemon/favorites" class="btn waves-effect waves-light teal" style="margin-left: 8px;">Favoris ★</a>
+  @if (selectedForCompare.length === 2) {
+    <a (click)="goToCompare()" class="btn waves-effect waves-light purple" style="margin-left: 8px;">Comparer</a>
+  }
+</div>
+
+<search-pokemon></search-pokemon>
+
+<div class="row">
+  <div class="col s8 offset-s2">
+    <div class="row">
+      <div class="col s6">
+        <label>Filtrer par type</label>
+        <select class="form-control" style="display: block;" (change)="onTypeFilter($event)">
+          <option value="">Tous les types</option>
+          @for (type of types; track type) {
+            <option [value]="type">{{ type }}</option>
+          }
+        </select>
+      </div>
+      <div class="col s6">
+        <label>Filtrer par rareté</label>
+        <select class="form-control" style="display: block;" (change)="onRareteFilter($event)">
+          <option value="">Toutes les raretés</option>
+          <option value="★">★</option>
+          <option value="★★">★★</option>
+          <option value="★★★">★★★</option>
+          <option value="★★★★">★★★★</option>
+          <option value="★★★★★">★★★★★</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="row">
+    @for (pokemon of filteredPokemons; track pokemon.id) {
+      <div class="col s6 m4">
+        <pkmnBorderCard class="card horizontal" (click)="selectPokemon(pokemon)">
+          <div class="card-image">
+            <img [src]="pokemon.picture" alt="img">
+          </div>
+          <div class="card-stacked" style="height: auto;">
+            <div class="card-content">
+              <p>
+                {{ pokemon.name }}
+                @if (pokemon.isFavorite) { <span class="yellow-text text-accent-3">★</span> }
+              </p>
+              <p><small>{{ pokemon.created | date: "dd/MM/yy"}}</small></p>
+              @for (type of pokemon.types; track $index) {
+                <span class="{{ type | pokemonTypeColor }}">{{type}}</span>
+              }
+              <br>
+              <label style="display: inline-block; margin-top: 6px;" (click)="$event.stopPropagation()">
+                <input type="checkbox"
+                       [checked]="isSelectedForCompare(pokemon)"
+                       (change)="toggleCompare(pokemon)">
+                <span style="font-size: 12px; margin-left: 4px;">Comparer</span>
+              </label>
+            </div>
+            <a (click)="deletePokemon(pokemon); $event.stopPropagation()"
+               class="btn btn-small waves-effect waves-light red" style="margin: 4px 8px 8px;">Supprimer</a>
+          </div>
+        </pkmnBorderCard>
+      </div>
+    }
+  </div>
+</div>
